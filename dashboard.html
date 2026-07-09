@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0F766E" />
+<title>ড্যাশবোর্ড — ব্যবসা ম্যানেজমেন্ট সফটওয়্যার</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-96.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/layout.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebarMount"></aside>
+
+  <div>
+    <header class="topbar" id="topbarMount"></header>
+
+    <main class="app-main">
+
+      <!-- আজকের সারাংশ -->
+      <div class="stat-grid">
+        <div class="card stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon">🧾</div>
+          </div>
+          <div class="stat-value" id="statTodaySale">৳ ০</div>
+          <div class="stat-label">আজকের বিক্রয়</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon">🛒</div>
+          </div>
+          <div class="stat-value" id="statTodayPurchase">৳ ০</div>
+          <div class="stat-label">আজকের ক্রয়</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon">📦</div>
+          </div>
+          <div class="stat-value" id="statTotalProducts">০</div>
+          <div class="stat-label">মোট পণ্য</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon">👥</div>
+          </div>
+          <div class="stat-value" id="statTotalCustomers">০</div>
+          <div class="stat-label">মোট কাস্টমার</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon">🚚</div>
+          </div>
+          <div class="stat-value" id="statTotalSuppliers">০</div>
+          <div class="stat-label">মোট সাপ্লায়ার</div>
+        </div>
+
+        <div class="card stat-card accent">
+          <div class="stat-card-top">
+            <div class="stat-icon">💰</div>
+          </div>
+          <div class="stat-value" id="statTotalProfit">৳ ০</div>
+          <div class="stat-label">মোট লাভ</div>
+        </div>
+
+        <div class="card stat-card danger">
+          <div class="stat-card-top">
+            <div class="stat-icon">⚠️</div>
+          </div>
+          <div class="stat-value" id="statTotalDue">৳ ০</div>
+          <div class="stat-label">মোট বাকি টাকা</div>
+        </div>
+      </div>
+
+      <!-- চার্ট ও লো স্টক -->
+      <div class="section-title">মাসিক রিপোর্ট ও বিশ্লেষণ</div>
+      <div class="dashboard-grid">
+        <div class="card chart-card">
+          <div class="chart-card-title">বিক্রয়ের ধারা (গত ৬ মাস)</div>
+          <div class="chart-canvas-wrap"><canvas id="salesTrendChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-card-title">খরচের বিভাজন (Category অনুযায়ী)</div>
+          <div class="chart-canvas-wrap"><canvas id="expenseBreakdownChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="section-title">স্টক কম আছে এমন পণ্য</div>
+      <div class="card" style="padding: 16px 20px;">
+        <div id="lowStockList" class="text-muted" style="font-size:13.5px;">লোড হচ্ছে...</div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<!-- Chart.js (গ্রাফের জন্য) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/layout.js"></script>
+
+<script>
+  // এই পেজে ঢোকার আগে লগইন আছে কিনা যাচাই করা
+  auth.onAuthStateChanged(async (user) => {
+    if (!user) {
+      const cached = await BMSDB.getSession();
+      if (!cached) {
+        window.location.href = "login.html";
+        return;
+      }
+    }
+    await AppLayout.init({ active: "dashboard", title: "ড্যাশবোর্ড" });
+  });
+</script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

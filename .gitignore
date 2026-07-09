@@ -1,0 +1,16 @@
+# সিস্টেম ফাইল
+.DS_Store
+Thumbs.db
+
+# Node (যদি ভবিষ্যতে কোনো টুল ব্যবহার করেন)
+node_modules/
+npm-debug.log*
+
+# Firebase লোকাল ফাইল
+.firebase/
+firebase-debug.log
+.firebaserc.local
+
+# এডিটর
+.vscode/
+.idea/

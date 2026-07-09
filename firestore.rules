@@ -1,0 +1,86 @@
+rules_version = '2';
+
+// =========================================================
+// Firestore Security Rules
+// ---------------------------------------------------------
+// Role ভিত্তিক অ্যাক্সেস কন্ট্রোল: admin, manager, staff
+// প্রতিটি user এর role তার নিজস্ব users/{uid} ডকুমেন্টে থাকে
+// =========================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function getRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && getRole() == 'admin';
+    }
+
+    function isManagerOrAdmin() {
+      return isSignedIn() && (getRole() == 'admin' || getRole() == 'manager');
+    }
+
+    // ইউজার প্রোফাইল: নিজেরটা পড়তে পারবে, শুধু Admin সম্পাদনা করতে পারবে
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // পণ্য, ক্যাটাগরি, ব্র্যান্ড: সবাই পড়তে পারবে, Manager/Admin লিখতে পারবে
+    match /products/{productId} {
+      allow read: if isSignedIn();
+      allow write: if isManagerOrAdmin();
+    }
+
+    // বিক্রয়: Staff-ও নতুন বিক্রয় করতে পারবে, কিন্তু মুছতে পারবে শুধু Admin
+    match /sales/{saleId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update: if isManagerOrAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ক্রয় (Purchase from Suppliers)
+    match /purchases/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isManagerOrAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // কাস্টমার ও সাপ্লায়ার
+    match /customers/{docId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isManagerOrAdmin();
+    }
+    match /suppliers/{docId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isManagerOrAdmin();
+    }
+
+    // খরচ (Expense)
+    match /expenses/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isManagerOrAdmin();
+    }
+
+    // ইনভেন্টরি লগ (Stock In/Out/Adjustment)
+    match /inventoryLogs/{docId} {
+      allow read: if isSignedIn();
+      allow create: if isManagerOrAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // অ্যাপ সেটিংস (Software Name, Owner Photo ইত্যাদি)
+    match /settings/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

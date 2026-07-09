@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0F766E" />
+<title>লগইন — ব্যবসা ম্যানেজমেন্ট সফটওয়্যার</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-96.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/login.css" />
+</head>
+<body>
+
+<div class="login-wrap">
+
+  <!-- বাম পাশ: ব্র্যান্ডিং / ভিজুয়াল -->
+  <div class="login-visual">
+    <div class="login-brand">
+      <img src="assets/images/owner-placeholder.png" alt="Owner" data-owner-photo />
+      <div>
+        <div class="login-brand-name" data-owner-name>Ziaur Rahman</div>
+        <div class="login-brand-role">প্রতিষ্ঠাতা ও ওনার</div>
+      </div>
+    </div>
+
+    <div class="login-headline">
+      <h1 class="font-display" data-software-name>ব্যবসা ম্যানেজমেন্ট সফটওয়্যার</h1>
+      <p>বিক্রয়, ক্রয়, স্টক, কাস্টমার ও হিসাব — সব একটি জায়গায়। ইন্টারনেট থাকুক বা না থাকুক, আপনার ব্যবসা চলবে বিরতিহীনভাবে।</p>
+    </div>
+
+    <div class="login-features">
+      <span>🔒 নিরাপদ লগইন</span>
+      <span>📶 অফলাইন সাপোর্ট</span>
+      <span>⚡ দ্রুত সিঙ্ক</span>
+      <span>📊 রিয়েল-টাইম রিপোর্ট</span>
+    </div>
+  </div>
+
+  <!-- ডান পাশ: লগইন ফর্ম -->
+  <div class="login-form-side">
+    <div class="login-form-box">
+
+      <div class="login-top-controls" style="padding:0; justify-content:flex-end; margin-bottom: 8px;">
+        <div class="theme-toggle">
+          <button type="button" data-theme-toggle aria-label="থিম পরিবর্তন">
+            <span data-theme-icon>🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="font-display">স্বাগতম 👋</h2>
+      <p class="sub">চালিয়ে যেতে আপনার অ্যাকাউন্টে লগইন করুন</p>
+
+      <div id="formErrorBanner" class="form-error-banner"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">ইমেইল</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="username" required />
+          <div class="hint-error">সঠিক ইমেইল ঠিকানা দিন।</div>
+        </div>
+
+        <div class="field">
+          <label for="password">পাসওয়ার্ড</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required minlength="6" />
+          <div class="hint-error">কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।</div>
+        </div>
+
+        <div class="flex justify-between items-center" style="margin-bottom: 20px;">
+          <label class="flex items-center gap-8" style="font-size: 13.5px; color: var(--color-text-muted);">
+            <input type="checkbox" id="rememberMe" style="width:auto;" checked />
+            মনে রাখুন
+          </label>
+          <a href="#" id="forgotPasswordLink" style="font-size: 13.5px; color: var(--color-primary); font-weight: 600;">পাসওয়ার্ড ভুলে গেছেন?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+          <span id="loginBtnLabel">লগইন করুন</span>
+          <span id="loginBtnSpinner" class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <div class="login-divider">অথবা</div>
+
+      <div class="flex items-center justify-between" style="font-size:13px;">
+        <span data-status-badge class="status-badge">
+          <span class="dot"></span>
+          <span data-status-label>যাচাই হচ্ছে...</span>
+        </span>
+        <span class="text-muted">v1.0.0</span>
+      </div>
+
+      <p class="login-footer-note">© 2026 <span data-software-name>ব্যবসা ম্যানেজমেন্ট সফটওয়্যার</span> — সর্বস্বত্ব <span data-owner-name>Ziaur Rahman</span> কর্তৃক সংরক্ষিত।</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Firebase SDK (Compat, script-tag ভিত্তিক — কোনো bundler লাগবে না) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>
